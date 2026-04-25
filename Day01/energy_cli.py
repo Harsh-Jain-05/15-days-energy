@@ -1,3 +1,14 @@
+"""Energy CLI v1 — classifies an electricity price and computes total cost.
+
+Reads price ($/MWh) and usage (kWh) from stdin, validates inputs,
+classifies the price, and prints a formatted receipt.
+
+Exit codes:
+    0 — success
+    1 — invalid input (out of plausible range)
+"""
+
+
 print("Welcome to Energy CLI v1")
 print("="*30)
 
@@ -15,18 +26,18 @@ usage=float(input())
 if usage < 0 or usage > 1_000_000:
     print(f"usage {usage} kWh is outside plausible range [0, 1,000,000]")
     exit(1)
-    
-classification=None
 
-if 0<price<30:
-    classification="Low"
-elif 30<price<100:
-    classification="Normal"
-elif 100<price<300:
-   classification="High"
+if price < 0:
+    classification = "Negative"
+elif 0 <= price < 30:
+    classification = "Low"
+elif 30 <= price < 100:
+    classification = "Normal"
+elif 100 <= price < 300:
+   classification = "High"
 else:
-    classification="Extreme"
-
+    classification = "Extreme"
+    
 print()
 print("="*30)   
 print("Energy Usage Receipt")
